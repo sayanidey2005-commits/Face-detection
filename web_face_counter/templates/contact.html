@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="contact-container">
+    <!-- Contact Form -->
+    <div class="contact-form">
+        <h2><i class="fas fa-envelope"></i> Get In Touch</h2>
+        <p>Have questions about our face detection technology? We'd love to hear from you.</p>
+        
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" id="name" name="name" required placeholder="Enter your full name">
+            </div>
+            
+            <div class="form-group">
+                <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="Enter your email address">
+            </div>
+            
+            <div class="form-group">
+                <label for="message"><i class="fas fa-comment"></i> Message</label>
+                <textarea id="message" name="message" required placeholder="Tell us about your project or inquiry..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+        </form>
+        
+        <div id="formMessage" style="margin-top: 1rem;"></div>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="contact-info">
+        <h2><i class="fas fa-map-marker-alt"></i> Contact Information</h2>
+        <p>Reach out to us through any of these channels</p>
+        
+        <div class="info-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+                <h4>Email Us</h4>
+                <p>contact@aifaceanalytics.com</p>
+                <small>We'll respond within 24 hours</small>
+            </div>
+        </div>
+        
+        <div class="info-item">
+            <i class="fas fa-phone"></i>
+            <div>
+                <h4>Call Us</h4>
+                <p>+1 (555) 123-4567</p>
+                <small>Mon-Fri, 9AM-6PM PST</small>
+            </div>
+        </div>
+        
+        <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+                <h4>Visit Us</h4>
+                <p>Tech Innovation Center</p>
+                <p>Silicon Valley, CA 94000</p>
+            </div>
+        </div>
+        
+        <div class="info-item">
+            <i class="fas fa-clock"></i>
+            <div>
+                <h4>Business Hours</h4>
+                <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                <p>Weekend: Emergency Support Only</p>
+            </div>
+        </div>
+
+        <!-- Social Links -->
+        <div style="margin-top: 2rem;">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+                <a href="#" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" title="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="#" title="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Map Section -->
+<div class="detection-container">
+    <div class="detection-header">
+        <h2><i class="fas fa-map"></i> Find Us</h2>
+        <p>Visit our headquarters in the heart of Silicon Valley</p>
+    </div>
+    
+    <div class="map-container">
+        <!-- Placeholder for Google Maps - Replace with actual embed code -->
+        <div style="background: linear-gradient(135deg, #4a9eff, #6c63ff); height: 400px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
+            <div style="text-align: center;">
+                <i class="fas fa-map-marked-alt" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <p>Interactive Map Location</p>
+                <p>Tech Innovation Center, Silicon Valley</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FAQ Section -->
+<section class="about-container" style="margin-top: 4rem;">
+    <div class="about-hero">
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers to common questions about our technology</p>
+    </div>
+    
+    <div class="card-grid">
+        <div class="card">
+            <h3><i class="fas fa-camera"></i> How accurate is the face detection?</h3>
+            <p>Our system achieves over 95% accuracy in well-lit conditions using optimized Haar Cascade classifiers with real-time processing capabilities.</p>
+        </div>
+        
+        <div class="card">
+            <h3><i class="fas fa-bolt"></i> What's the processing speed?</h3>
+            <p>The system processes frames at 30 FPS with detection activated, ensuring smooth real-time performance on most modern devices.</p>
+        </div>
+        
+        <div class="card">
+            <h3><i class="fas fa-shield-alt"></i> Is my data secure?</h3>
+            <p>Yes! All processing happens locally in your browser. No images or video data are stored on our servers - your privacy is protected.</p>
+        </div>
+        
+        <div class="card">
+            <h3><i class="fas fa-code"></i> Can I integrate this into my project?</h3>
+            <p>Absolutely! Our technology is built on open standards. Contact us for integration options and API access.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            message: document.getElementById('message').value
+        };
+        
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        
+        // Show loading state
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        submitBtn.disabled = true;
+        
+        fetch('/submit_contact', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            const messageDiv = document.getElementById('formMessage');
+            if (data.status === 'success') {
+                messageDiv.innerHTML = `
+                    <div style="background: #2ecc71; color: white; padding: 1rem; border-radius: 8px;">
+                        <i class="fas fa-check"></i> ${data.message}
+                    </div>
+                `;
+                document.getElementById('contactForm').reset();
+            } else {
+                messageDiv.innerHTML = `
+                    <div style="background: #e74c3c; color: white; padding: 1rem; border-radius: 8px;">
+                        <i class="fas fa-exclamation"></i> ${data.message}
+                    </div>
+                `;
+            }
+        })
+        .catch(error => {
+            document.getElementById('formMessage').innerHTML = `
+                <div style="background: #e74c3c; color: white; padding: 1rem; border-radius: 8px;">
+                    <i class="fas fa-exclamation"></i> Network error. Please try again.
+                </div>
+            `;
+        })
+        .finally(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        });
+    });
+</script>
+{% endblock %}

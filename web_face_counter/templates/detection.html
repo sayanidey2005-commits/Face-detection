@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="detection-container">
+    <div class="detection-header">
+        <h1>Real-Time Face Detection</h1>
+        <p>Activate your camera and experience advanced AI-powered face detection in action</p>
+    </div>
+
+    <!-- Video Section -->
+    <div class="video-section">
+        <div class="video-container">
+            <img src="{{ url_for('video_feed') }}" alt="Live Face Detection Feed" id="videoFeed">
+        </div>
+        
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn btn-success" onclick="startDetection()">
+                <i class="fas fa-play"></i> Start Detection
+            </button>
+            <button class="btn btn-danger" onclick="stopDetection()">
+                <i class="fas fa-stop"></i> Stop Detection
+            </button>
+            <button class="btn btn-primary" onclick="checkStatus()">
+                <i class="fas fa-info-circle"></i> System Status
+            </button>
+        </div>
+
+        <!-- Status Indicator -->
+        <div class="status-indicator" id="statusIndicator">
+            <h3><i class="fas fa-circle" id="statusIcon"></i> <span id="statusText">Detection Inactive</span></h3>
+            <p id="statusMessage">Click 'Start Detection' to begin face recognition</p>
+            <div class="status-details" id="statusDetails">
+                <p><strong>Faces Detected:</strong> <span id="faceCount">0</span></p>
+                <p><strong>Camera Status:</strong> <span id="cameraStatus">Checking...</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features -->
+    <div class="card-grid">
+        <div class="card">
+            <i class="fas fa-tachometer-alt"></i>
+            <h3>Optimized Performance</h3>
+            <p>Advanced algorithms ensure smooth real-time processing without compromising accuracy.</p>
+        </div>
+        
+        <div class="card">
+            <i class="fas fa-eye"></i>
+            <h3>Live Preview</h3>
+            <p>Watch as the system detects and highlights faces in real-time with bounding boxes.</p>
+        </div>
+        
+        <div class="card">
+            <i class="fasfa-chart-line"></i>
+            <h3>Real-time Analytics</h3>
+            <p>Get instant feedback on face count and system performance metrics.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let statusCheckInterval;
+
+    function updateStatusIndicator(active, faces, cameraAvailable) {
+        const indicator = document.getElementById('statusIndicator');
+        const icon = document.getElementById('statusIcon');
+        const text = document.getElementById('statusText');
+        const message = document.getElementById('statusMessage');
+        const faceCount = document.getElementById('faceCount');
+        const cameraStatus = document.getElementById('cameraStatus');
+
+        if (active) {
+            indicator.className = 'status-indicator status-active';
+            icon.style.color = '#2ecc71';
+            text.textContent = 'Detection Active';
+            message.textContent = 'System is actively detecting faces in real-time';
+            faceCount.textContent = faces;
+        } else {
+            indicator.className = 'status-indicator status-inactive';
+            icon.style.color = '#e74c3c';
+            text.textContent = 'Detection Inactive';
+            message.textContent = 'Click Start Detection to begin face recognition';
+            faceCount.textContent = '0';
+        }
+
+        cameraStatus.textContent = cameraAvailable ? 'Connected' : 'Not Available';
+        cameraStatus.style.color = cameraAvailable ? '#2ecc71' : '#e74c3c';
+    }
+
+    function startDetection() {
+        fetch('/start_detection')
+            .then(response => response.json())
+            .then(data => {
+                showMessage('success', data.message);
+                checkStatus();
+            })
+            .catch(error => {
+                showMessage('error', 'Failed to start detection');
+            });
+    }
+
+    function stopDetection() {
+        fetch('/stop_detection')
+            .then(response => response.json())
+            .then(data => {
+                showMessage('success', data.message);
+                checkStatus();
+            })
+            .catch(error => {
+                showMessage('error', 'Failed to stop detection');
+            });
+    }
+
+    function checkStatus() {
+        fetch('/status')
+            .then(response => response.json())
+            .then(data => {
+                updateStatusIndicator(
+                    data.detection_active,
+                    data.current_face_count,
+                    data.camera_available
+                );
+            })
+            .catch(error => {
+                showMessage('error', 'Failed to get system status');
+            });
+    }
+
+    function showMessage(type, text) {
+        // Create temporary message
+        const message = document.createElement('div');
+        message.className = `message ${type}`;
+        message.innerHTML = `
+            <i class="fas fa-${type === 'success' ? 'check' : 'exclamation'}"></i>
+            ${text}
+        `;
+        message.style.cssText = `
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: ${type === 'success' ? '#2ecc71' : '#e74c3c'};
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        `;
+        
+        document.body.appendChild(message);
+        
+        setTimeout(() => {
+            message.remove();
+        }, 3000);
+    }
+
+    // Check status every 2 seconds when on detection page
+    document.addEventListener('DOMContentLoaded', function() {
+        checkStatus();
+        statusCheckInterval = setInterval(checkStatus, 2000);
+    });
+
+    // Clean up interval when leaving page
+    window.addEventListener('beforeunload', function() {
+        if (statusCheckInterval) {
+            clearInterval(statusCheckInterval);
+        }
+    });
+
+    // Add CSS for message animation
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    `;
+    document.head.appendChild(style);
+</script>
+{% endblock %}

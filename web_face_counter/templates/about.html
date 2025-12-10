@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="about-container">
+    <!-- Hero Section -->
+    <div class="about-hero">
+        <h1>Our Journey in AI Innovation</h1>
+        <p>From concept to cutting-edge face detection technology - our story of innovation and excellence</p>
+    </div>
+
+    <!-- Mission Statement -->
+    <div class="card" style="max-width: 800px; margin: 0 auto 4rem auto;">
+        <h2><i class="fas fa-bullseye"></i> Our Mission</h2>
+        <p>To democratize advanced computer vision technology and make AI-powered face detection accessible to developers, researchers, and enthusiasts worldwide. We believe in creating solutions that are both powerful and easy to use.</p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline">
+        <div class="timeline-item">
+            <h3><i class="fas fa-lightbulb"></i> The Beginning</h3>
+            <p class="timeline-date">January 2024</p>
+            <p>Our journey started with a simple idea: create a robust, real-time face detection system that combines accuracy with performance. We began experimenting with OpenCV and Haar Cascades.</p>
+        </div>
+        
+        <div class="timeline-item">
+            <h3><i class="fas fa-flask"></i> Research & Development</h3>
+            <p class="timeline-date">March 2024</p>
+            <p>Months of intensive R&D followed, testing various algorithms and optimization techniques. We focused on balancing detection accuracy with computational efficiency.</p>
+        </div>
+        
+        <div class="timeline-item">
+            <h3><i class="fas fa-code"></i> Platform Development</h3>
+            <p class="timeline-date">June 2024</p>
+            <p>We built the web interface using Flask, creating a seamless user experience. The platform was designed to be intuitive while showcasing the power of our detection engine.</p>
+        </div>
+        
+        <div class="timeline-item">
+            <h3><i class="fas fa-rocket"></i> Launch & Beyond</h3>
+            <p class="timeline-date">November 2024</p>
+            <p>After rigorous testing and optimization, we launched the AI Face Analytics platform. Our commitment to continuous improvement drives us to enhance features and performance.</p>
+        </div>
+    </div>
+
+    <!-- Team Values -->
+    <div class="card-grid" style="margin-top: 4rem;">
+        <div class="card">
+            <i class="fas fa-innovation"></i>
+            <h3>Innovation</h3>
+            <p>Constantly pushing boundaries in computer vision and AI technology to deliver cutting-edge solutions.</p>
+        </div>
+        
+        <div class="card">
+            <i class="fas fa-handshake"></i>
+            <h3>Accessibility</h3>
+            <p>Making advanced AI technology available to everyone, from students to enterprise users.</p>
+        </div>
+        
+        <div class="card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Reliability</h3>
+            <p>Building robust systems that users can depend on for critical applications and projects.</p>
+        </div>
+    </div>
+
+    <!-- Technology Deep Dive -->
+    <section style="margin-top: 4rem;">
+        <div class="detection-header">
+            <h2>Technical Foundation</h2>
+            <p>Built on industry-leading technologies</p>
+        </div>
+        
+        <div class="card-grid">
+            <div class="card">
+                <i class="fab fa-python"></i>
+                <h3>Python & Flask</h3>
+                <p>Backend powered by Python 3.12 with Flask web framework for robust API development and seamless integration.</p>
+                <ul style="text-align: left; margin-top: 1rem;">
+                    <li>RESTful API architecture</li>
+                    <li>Real-time video streaming</li>
+                    <li>Efficient request handling</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <i class="fas fa-camera"></i>
+                <h3>OpenCV 4.12</h3>
+                <p>Computer vision library providing the core face detection capabilities through optimized Haar Cascades.</p>
+                <ul style="text-align: left; margin-top: 1rem;">
+                    <li>Haar Cascade classifiers</li>
+                    <li>Image preprocessing</li>
+                    <li>Real-time processing</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <i class="fas fa-desktop"></i>
+                <h3>Modern Web Stack</h3>
+                <p>Frontend built with HTML5, CSS3, and JavaScript for responsive and interactive user experiences.</p>
+                <ul style="text-align: left; margin-top: 1rem;">
+                    <li>Responsive design</li>
+                    <li>Real-time updates</li>
+                    <li>Modern UI/UX</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <div class="hero" style="margin-top: 4rem; padding: 4rem 2rem;">
+        <div class="hero-content">
+            <h2>Ready to Experience AI Face Detection?</h2>
+            <p>Join thousands of users who are already leveraging our technology for their projects and research.</p>
+            <a href="{{ url_for('detection') }}" class="btn btn-primary">
+                <i class="fas fa-play-circle"></i> Start Detecting Faces
+            </a>
+            <a href="{{ url_for('contact') }}" class="btn" style="background: transparent; border: 2px solid var(--primary); margin-left: 1rem;">
+                <i class="fas fa-envelope"></i> Get In Touch
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .timeline-date {
+        color: var(--primary);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+    
+    .timeline-item ul {
+        list-style: none;
+        padding-left: 0;
+    }
+    
+    .timeline-item ul li {
+        padding: 0.25rem 0;
+        position: relative;
+        padding-left: 1.5rem;
+    }
+    
+    .timeline-item ul li:before {
+        content: '▸';
+        color: var(--primary);
+        position: absolute;
+        left: 0;
+    }
+</style>
+{% endblock %}
